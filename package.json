@@ -1,0 +1,63 @@
+{
+  "name": "smart-search-filter-sdk",
+  "version": "0.1.0",
+  "description": "Zero-runtime-dependency client-side smart search, filtering, sorting, pagination, and facets SDK.",
+  "type": "module",
+  "sideEffects": false,
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    }
+  },
+  "files": [
+    "dist"
+  ],
+  "scripts": {
+    "build": "tsc -p tsconfig.json && terser dist/index.js --compress --mangle --module --source-map \"content=dist/index.js.map,url=index.js.map\" --output dist/index.js",
+    "test": "npm run build && vitest run",
+    "benchmark": "npm run build && node benchmark/benchmark.mjs",
+    "benchmark:competitors": "npm run build && node benchmark/competitors/run.mjs",
+    "size": "npm run build && node scripts/size-check.mjs",
+    "docs:check": "node scripts/docs-sanity.mjs",
+    "check": "npm test",
+    "release:check": "npm run check && npm run docs:check && npm run size && npm run benchmark && npm run benchmark:competitors && npm pack --dry-run"
+  },
+  "keywords": [
+    "search",
+    "filter",
+    "fuzzy",
+    "facets",
+    "pagination",
+    "client-side-search",
+    "turkish-search",
+    "multilingual-search",
+    "locale",
+    "typescript",
+    "zero-dependency"
+  ],
+  "author": "Abra",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/MaybeEarth/smart-search-filter-sdk.git"
+  },
+  "bugs": {
+    "url": "https://github.com/MaybeEarth/smart-search-filter-sdk/issues"
+  },
+  "homepage": "https://github.com/MaybeEarth/smart-search-filter-sdk#readme",
+  "engines": {
+    "node": ">=18"
+  },
+  "devDependencies": {
+    "flexsearch": "^0.8.212",
+    "fuse.js": "^7.3.0",
+    "lunr": "^2.3.9",
+    "minisearch": "^7.2.0",
+    "terser": "^5.48.0",
+    "typescript": "^5.9.3",
+    "vitest": "^4.0.14"
+  }
+}
